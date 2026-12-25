@@ -11,18 +11,18 @@
 | 1950 · [Turing: Computing Machinery and Intelligence](https://doi.org/10.1093/mind/LIX.236.433) | “机器能否思考”难操作 → 用 imitation game 讨论机器行为 | 行为测试不是意识/能力全集；成为机器智能评价的重要思想起点 | 地图的评测轴 |
 | 1956 会议 · [Dartmouth Summer Research Project 提案](https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html) | 自动计算分散 → 将学习、推理、语言等聚为共同研究议程 | 提案不等于技术实现；早期乐观预期遭遇能力/算力限制 | 符号 AI |
 | 1958 · [Rosenblatt: The Perceptron](https://doi.org/10.1037/h0042519) | 固定规则难适应 → 用可学习权重的阈值单元做分类 | 线性可分限制明显；不等于现代深层 MLP | DL-00 |
-| 1986 · [Rumelhart, Hinton & Williams](https://www.nature.com/articles/323533a0) | 多层网络内部表示难训练 → 系统展示反向误差传播学习表示 | 反向传播有更早理论/应用背景，不能称此文明所有首创；深网训练仍受梯度与算力限制 | DL-02 |
+| 1986 · [Rumelhart, Hinton & Williams](https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf) | 多层网络内部表示难训练 → 系统展示反向误差传播学习表示 | 反向传播有更早理论/应用背景，不能称此文明所有首创；深网训练仍受梯度与算力限制 | DL-02 |
 
 ## 1990s–2000s：统计学习、集成与序列/价值方法成熟
 
 | 时间与一手来源 | 先前瓶颈 → 核心思路 | 代价/局限与后续 | 学习入口 |
 | --- | --- | --- | --- |
-| 1992 · [Watkins & Dayan: Q-learning](https://link.springer.com/article/10.1007/BF00992698) | 无模型序贯决策难直接学最优价值 → 离策略时序差分更新动作价值 | 表格表示与探索/稳定性限制；是价值型深度 RL 的基础之一 | RL 桥接 |
-| 1995 · [Cortes & Vapnik: Support-Vector Networks](https://link.springer.com/article/10.1007/BF00994018) | 高维小样本分类泛化难 → 最大间隔与核函数 | 大规模核计算/参数选择成本；成为统计学习代表 | ML-06 |
+| 1992 · [Watkins & Dayan: Q-learning](https://www.gatsby.ucl.ac.uk/~dayan/papers/wd92.html) | 无模型序贯决策难直接学最优价值 → 离策略时序差分更新动作价值 | 表格表示与探索/稳定性限制；是价值型深度 RL 的基础之一 | RL 桥接 |
+| 1995 · [Cortes & Vapnik: Support-Vector Networks](https://homepages.math.uic.edu/~lreyzin/papers/cortes95.pdf) | 高维小样本分类泛化难 → 最大间隔与核函数 | 大规模核计算/参数选择成本；成为统计学习代表 | ML-06 |
 | 1997 · [Freund & Schapire: AdaBoost](https://doi.org/10.1006/jcss.1997.1504) | 弱学习器精度有限 → 顺序重加权样本并加权组合 | 对噪声/异常敏感；不同于 GBDT 的负梯度拟合 | ML-05 |
 | 1997 · [Hochreiter & Schmidhuber: LSTM](https://doi.org/10.1162/neco.1997.9.8.1735) | 普通 RNN 长依赖梯度难传 → 门控与持续状态通路 | 顺序计算、训练成本仍在；成为序列建模重要分支 | DL-06 |
 | 1998 · [LeCun et al.: Gradient-Based Learning](https://doi.org/10.1109/5.726791) | 手写视觉特征与识别割裂 → 卷积网络端到端文档识别（含 LeNet-5） | 当时数据/算力约束规模；证明局部共享视觉学习的工程价值 | DL-05 |
-| 2001 · [Breiman: Random Forests](https://link.springer.com/article/10.1023/A:1010933404324) | 单树高方差且树间相关 → bootstrap 与特征随机性组合多树 | 可解释性/外推有限；至今仍是表格基线 | ML-05 |
+| 2001 · [Breiman: Random Forests](https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf) | 单树高方差且树间相关 → bootstrap 与特征随机性组合多树 | 可解释性/外推有限；至今仍是表格基线 | ML-05 |
 
 ## 2010–2016：数据与算力推动的深度表征、多类生成与深度 RL
 
@@ -35,7 +35,7 @@
 | 2014 · [Goodfellow et al.: GAN](https://arxiv.org/abs/1406.2661) | 难显式定义生成分布似然 → 生成器与判别器对抗 | 训练不稳定、模式坍塌与评测困难 | DL-08 |
 | 2014 · [Sutskever et al.: seq2seq](https://arxiv.org/abs/1409.3215) | 变长序列输入输出映射困难 → 编码器—解码器 LSTM 联合学习 | 固定上下文瓶颈、串行成本；为注意力 seq2seq 奠基 | DL-06 |
 | 2015 · [He et al.: ResNet](https://arxiv.org/abs/1512.03385) | 网络加深后优化退化 → 残差学习与恒等捷径 | 不表示深度不再有限制；广泛影响视觉与其他深网 | DL-04/05 |
-| 2016 · [Silver et al.: AlphaGo](https://www.nature.com/articles/nature16961) | 围棋巨大搜索空间 → 价值/策略网络与 MCTS 结合 | 专用规则/大量训练与搜索成本；混合学习与规划的范例 | 搜索规划 + RL |
+| 2016 · [Silver et al.: AlphaGo](https://research.google/pubs/mastering-the-game-of-go-with-deep-neural-networks-and-tree-search/) | 围棋巨大搜索空间 → 价值/策略网络与 MCTS 结合 | 专用规则/大量训练与搜索成本；混合学习与规划的范例 | 搜索规划 + RL |
 
 ## 2017–2020：注意力、预训练与多种生成路线并行
 
@@ -57,7 +57,7 @@
 | --- | --- | --- | --- |
 | 2021 · [Radford et al.: CLIP](https://arxiv.org/abs/2103.00020) | 固定视觉类别与人工标注限制 → 自然语言监督的图文对比预训练 | 网络数据偏差、细粒度/分布外限制；影响开放词汇视觉与 VLM | CV/VLM 桥接 |
 | 2021 · [Hu et al.: LoRA](https://arxiv.org/abs/2106.09685) | 全量微调参数/存储成本高 → 冻结基座、训练低秩增量 | 任务/秩/目标层影响效果；是适配方法，不等同量化 | EA-2 |
-| 2021 · [Jumper et al.: AlphaFold2](https://www.nature.com/articles/s41586-021-03819-2) | 蛋白结构预测精度与泛化受限 → 结合序列/结构先验的端到端架构 | 数据、算力与适用边界仍在；科学 AI 代表，不是通用结构预测终点 | 科学 AI |
+| 2021 · [Jumper et al.: AlphaFold2](https://pmc.ncbi.nlm.nih.gov/articles/PMC8371605/) | 蛋白结构预测精度与泛化受限 → 结合序列/结构先验的端到端架构 | 数据、算力与适用边界仍在；科学 AI 代表，不是通用结构预测终点 | 科学 AI |
 | 2021 · [Rombach et al.: Latent Diffusion](https://arxiv.org/abs/2112.10752) | 像素空间扩散计算昂贵 → 在感知压缩潜空间扩散并可条件控制 | 自编码器信息损失与采样成本；影响高分辨率生成 | DL-08 |
 | 2022 · [Hoffmann et al.: Chinchilla](https://arxiv.org/abs/2203.15556) | 大模型训练数据/参数配置不当 → 在给定计算预算下联合研究规模配置 | 结论依赖数据/训练设置，不能简化成任何场景固定比例 | 数据 + Infra |
 | 2022 · [Ouyang et al.: InstructGPT](https://arxiv.org/abs/2203.02155) | 预训练目标与用户指令不一致 → SFT、奖励模型与 PPO 的人类反馈流程 | 标注/奖励偏差与训练复杂度；不是全部对齐方法 | RL/Alignment |

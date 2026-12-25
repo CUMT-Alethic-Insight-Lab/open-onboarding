@@ -57,7 +57,7 @@
 - **解决的问题**：干预/反事实与预测的区别，以及物理/生物/化学结构约束下的学习。
 - **代表方法**：因果图、do 算子/反事实、潜在结果、物理约束/结构感知模型。
 - **先修路径**：PR-05 → ML-00/03 → 因果假设与领域知识；不能从相关模型直接推出因果效应。
-- **入门资源**：[Causal Inference: The Mixtape](https://mixtape.scunning.com/) 与 [AlphaFold2](https://www.nature.com/articles/s41586-021-03819-2) 作为两类不同入口。
+- **入门资源**：[Causal Inference: The Mixtape](https://mixtape.scunning.com/) 与 [AlphaFold2](https://pmc.ncbi.nlm.nih.gov/articles/PMC8371605/) 作为两类不同入口。
 - **最小实践**：画含 treatment/outcome/confounder 的 DAG，写识别假设；或在一个科学数据集上明确结构、划分与评价。
 - **补救/下一步**：先问干预是什么、未观测混杂是否存在；不靠提高预测准确率证明因果。
 - **成熟度**：导览级。
@@ -67,7 +67,7 @@
 - **解决的问题**：离散状态空间、约束、逻辑知识与可验证行动序列。
 - **代表方法**：BFS/DFS、A* 与启发式、约束满足、知识表示/推理、MCTS。
 - **先修路径**：PR-00…02 → 图/状态表示与复杂度；无需先修深度学习。
-- **入门资源**：[AIMA 官方代码与教材入口](https://aima.cs.berkeley.edu/) 与 [AlphaGo](https://www.nature.com/articles/nature16961) 的搜索+学习组合案例。
+- **入门资源**：[AIMA 官方代码与教材入口](https://aima.cs.berkeley.edu/) 与 [AlphaGo](https://research.google/pubs/mastering-the-game-of-go-with-deep-neural-networks-and-tree-search/) 的搜索+学习组合案例。
 - **最小实践**：对八数码或网格路径实现 BFS/A*，比较节点扩展数、路径最优性与启发式相容性。
 - **补救/下一步**：状态爆炸先检查重复状态与启发式；再接工具 Agent 的搜索、验证与规划。
 - **成熟度**：导览级。
