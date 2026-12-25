@@ -1,16 +1,24 @@
 # Walkthrough: Your First PR | 逐步实操：第一个 PR
 
-Complete [task 01](https://github.com/CUMT-Alethic-Insight-Lab/contribution-playground/blob/main/tasks/01-first-pr.md) in contribution-playground: fix a typo and open a PR. Expected output shown after each command.
+Complete [task 01](https://github.com/CUMT-Alethic-Insight-Lab/contribution-playground/blob/main/tasks/01-first-pr.md) in contribution-playground: fix a typo and open a PR.
 
-完成 contribution-playground 的 [task 01](https://github.com/CUMT-Alethic-Insight-Lab/contribution-playground/blob/main/tasks/01-first-pr.md)：修一个错字并发 PR。每条命令后附预期输出。
+完成 contribution-playground 的 [task 01](https://github.com/CUMT-Alethic-Insight-Lab/contribution-playground/blob/main/tasks/01-first-pr.md)：修一个错字并发 PR。
 
-## 1. Clone and branch | clone 并开分支
+## 1. Choose your repository and branch | 选择仓库并开分支
+
+Open [contribution-playground](https://github.com/CUMT-Alethic-Insight-Lab/contribution-playground). Without write access, select **Fork → Create fork** under your personal account. If you already have a fork, sync its `main` first. With write access, you can use the organization repository directly.
+
+打开 [contribution-playground](https://github.com/CUMT-Alethic-Insight-Lab/contribution-playground)。没有组织仓库写权限时，点 **Fork → Create fork**，把所有者选为个人账号。已有 fork 时先同步它的 `main`。有写权限的成员也可以直接使用组织仓库。
+
+On the chosen repository, copy **Code → HTTPS**. Replace `COPIED_URL` with that URL and `YOUR_ID` with your GitHub username. For a fork, check that the URL contains your username as the owner.
+
+在选好的仓库点 **Code → HTTPS**，复制地址替换下面的 `COPIED_URL`，将 `YOUR_ID` 换成你的 GitHub 用户名。走 fork 路径时，确认地址中的仓库所有者是你。
 
 ```bash
-git clone git@github.com:CUMT-Alethic-Insight-Lab/contribution-playground.git
+git clone COPIED_URL
 cd contribution-playground
-git checkout -b fix/typo-<your-github-id>
-# Switched to a new branch 'fix/typo-<your-github-id>'
+git switch -c fix/typo-YOUR_ID
+# Switched to a new branch 'fix/typo-YOUR_ID'
 ```
 
 ## 2. Fix and check | 修改并检查
@@ -24,8 +32,8 @@ git status
 # Changes not staged for commit:
 #   modified:   tasks/01-first-pr.md
 git diff
-# -This excersise is intentionally seeded here for practice.
-# +This exercise is intentionally seeded here for practice.
+# -   > This excersise is intentionally seeded here for practice.
+# +   > This exercise is intentionally seeded here for practice.
 ```
 
 The diff must contain **only** your intended fix.
@@ -37,18 +45,29 @@ diff 里必须只有你的目标修改。
 ```bash
 git add tasks/01-first-pr.md
 git commit -m "docs: fix typo in task 01"
-# [fix/typo-<id> a1b2c3d] docs: fix typo in task 01
+# [fix/typo-YOUR_ID a1b2c3d] docs: fix typo in task 01
 #  1 file changed, 1 insertion(+), 1 deletion(-)
-git push -u origin fix/typo-<your-github-id>
-# remote: Create a pull request for 'fix/typo-<id>' on GitHub by visiting:
-# remote:      https://github.com/.../pull/new/fix/typo-<id>
+git push -u origin HEAD
 ```
+
+`origin` is the repository you cloned. For a fork, check that your branch appears in your personal repository.
+
+`origin` 指向你克隆的仓库。走 fork 路径时，推送后应能在个人仓库看到刚建的分支。
 
 ## 4. Open the PR | 发起 PR
 
-Open the URL from the push output (or the repo's Pull Requests page). Fill in the template:
+In the organization repository, select **Pull requests → New pull request**. For a fork, click **compare across forks**. Check the following before submitting.
 
-打开 push 输出里的链接（或仓库 Pull Requests 页面），按模板填写：
+回到组织仓库，点 **Pull requests → New pull request**。使用个人 fork 时再点 **compare across forks**。提交前核对以下内容。
+
+| Field / 字段 | Selection / 选择 |
+| --- | --- |
+| base repository → base | `CUMT-Alethic-Insight-Lab/contribution-playground` → `main` |
+| head repository → compare | `YOUR_ID/contribution-playground` → `fix/typo-YOUR_ID` (use the organization repository if you pushed there / 直接推到组织仓库时选组织仓库) |
+
+For a dry run, stop here when the diff shows only your fix. To submit, select **Create pull request** and fill in the template.
+
+仅做演练时，确认比较页只含目标修改即可停下。正式提交时，点 **Create pull request**，按模板填写。
 
 | Field | 内容 |
 | --- | --- |
@@ -58,9 +77,9 @@ Open the URL from the push output (or the repo's Pull Requests page). Fill in th
 
 ## 5. Review and merge | 评审与合并
 
-Wait for review, respond to every comment, push fixes to the **same** branch. After approval, merge, then delete the branch.
+Wait for review, respond to every comment, push fixes to the **same** branch. A maintainer merges the PR after approval.
 
-等待评审，逐条回应，修改推到同一分支。通过后合并并删除分支。
+等待评审，逐条回应，修改推到同一分支。通过后由维护者合并 PR。
 
 ## Done When | 完成标志
 

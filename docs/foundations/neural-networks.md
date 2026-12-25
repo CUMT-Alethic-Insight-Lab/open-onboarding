@@ -87,7 +87,7 @@
 - **前置**：DL-01…04。
 - **目标**：理解 Embedding、RNN、BPTT、LSTM/GRU、seq2seq 及其长依赖与串行瓶颈。
 - **为什么在这里学**：先建立序列状态视角，才能看清 Attention 改变了什么、没有改变什么。
-- **指定材料**：必学 D2L [序列模型 9.1](https://d2l.ai/chapter_recurrent-neural-networks/sequence.html)、[RNN 9.4](https://d2l.ai/chapter_recurrent-neural-networks/rnn.html)、[LSTM 10.1](https://d2l.ai/chapter_recurrent-neural-networks/lstm.html)；推荐 [GRU 10.2](https://d2l.ai/chapter_recurrent-neural-networks/gru.html)。
+- **指定材料**：必学 D2L [序列模型](https://d2l.ai/chapter_recurrent-neural-networks/sequence.html)、[RNN](https://d2l.ai/chapter_recurrent-neural-networks/rnn.html)、[LSTM](https://d2l.ai/chapter_recurrent-modern/lstm.html#long-short-term-memory)；推荐 [GRU](https://d2l.ai/chapter_recurrent-modern/lstm.html#sec-gru)。
 - **学习动作**：写出隐藏状态递推和按时间展开的梯度；解释门控、teacher forcing 与变长 padding；Embedding 是查表表示，不等于语义保证。
 - **最小实践**：在字符序列上实现 next-character 小 RNN，比较截断长度对 loss/速度的影响；观察长依赖失败。
 - **完成标准**：能说明参数共享发生在时间维、BPTT 的成本与并行瓶颈。
