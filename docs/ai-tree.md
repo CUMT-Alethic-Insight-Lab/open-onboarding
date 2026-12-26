@@ -89,6 +89,8 @@ Difficulty tags | 难度标注：`[入门]` 可先修后读 · `[进阶]` 需要
 
 先用少量自有文档验证“检索不到会怎样”，再学 LangChain/LlamaIndex；先能让单个工具超时、重试、校验参数，再学 AutoGPT 等多步 Agent。RAG 是重要代表工作而非所有检索生成的绝对起点，Memory 也不是“最后一块拼图”——权限、评测与失败恢复同样必要。
 
+**动手练习**：用[公开文档助手](paths/README.md#公开文档助手)练习检索、工具调用与多步循环。对照四条执行轨迹，判断助手答对时是否真的读过依据。
+
 原有深入资源：[ReAct](https://arxiv.org/abs/2210.03629)、[Generative Agents](https://arxiv.org/abs/2304.03442)、[MemGPT](https://arxiv.org/abs/2310.08560)、[Mem0](https://github.com/mem0ai/mem0)。资源索引 → [awesome-ai · RAG](https://github.com/CUMT-Alethic-Insight-Lab/awesome-ai#rag-retrieval) 与 [Agents](https://github.com/CUMT-Alethic-Insight-Lab/awesome-ai#agents)。
 
 <a id="how-to-read-this-tree--怎么读这棵树"></a>
