@@ -78,6 +78,20 @@ PR → ML → DL ─┬─ 数据工程 → 小型训练/LLM 数据
 - **下一步**：[awesome-ai · RAG](https://github.com/CUMT-Alethic-Insight-Lab/awesome-ai#rag-retrieval) / [Agents](https://github.com/CUMT-Alethic-Insight-Lab/awesome-ai#agents)。
 - **资源要求**：本地小文档 CPU；不需要付费 API。
 
+### 公开文档助手
+
+用本仓的[分支与提交规范](../github/branch-commit-pr.md)和[评审指南](../github/review-culture.md)做一个只读助手。先问「纯文档改动的分支用什么前缀？」正确回答应给出 `docs/`，并指出依据在分支规范第 1 节。
+
+1. **先查证据**。参照 How-Agentic [实验 4-1](https://github.com/datawhalechina/how-agentic/blob/main/code/chapter04/4-1_semantic_retrieval/README.md)，把问题换成「只改说明书，分支名怎么起？」固定文档和切块方式，比较关键词检索与向量检索返回的前三段，记录目标段落的排名或未命中。再只给助手评审指南，检查它能否指出证据不足。
+2. **再查工具**。只允许 `search(query)` 和 `read(doc_id)`，限定可读文档并校验参数。另看 How-Agentic [实验 2-1](https://github.com/datawhalechina/how-agentic/blob/main/code/chapter02/2-1_validation_update/README.md) 和 [实验 2-2](https://github.com/datawhalechina/how-agentic/blob/main/code/chapter02/2-2_result_recovery/README.md)，解释参数错误、版本冲突和写入后丢失回执各该怎么处理。写入练习只用实验的临时文件。
+3. **手写循环**。读 [Hello-Agents 第四章](https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md) §4.2，先用规则模拟模型决策。每轮根据上一步的结果选择下一步：有候选就读取，读到无关段落就换下一个，有依据才回答。候选耗尽、读取超时或达到步数上限时，停止并说明原因。标明哪些步骤用了模拟结果。
+
+**验收时保留四条轨迹**，分别覆盖正常命中、无答案（如询问报销额度）、返回错误文档、读取超时。每条记录检索结果、实际调用与返回值、停止原因和最终答复。分别判断证据是否命中、工具是否按权限执行、答复是否有依据。即使答对了 `docs/`，跳过读取也不能算工具调用通过。
+
+**运行环境**：三个 How-Agentic 实验可用 CPU，无需生成模型密钥。按各实验说明用 uv 单独建环境（Python 3.12 或 3.13），4-1 首次运行需下载嵌入模型。暂时无法下载时可先用关键词检索走通流程，将向量对照标为待补。
+
+**进阶选读**：沿 learn-claude-code 的 [s01 循环](https://github.com/shareAI-lab/learn-claude-code/blob/main/s01_agent_loop/code.py)、[s02 工具分派](https://github.com/shareAI-lab/learn-claude-code/blob/main/s02_tool_use/code.py)、[s03 权限](https://github.com/shareAI-lab/learn-claude-code/blob/main/s03_permission/code.py) 找到执行前拦截越权请求的位置。再对照 [s08 上下文压缩](https://github.com/shareAI-lab/learn-claude-code/blob/main/s08_context_compact/code.py) 与 [s09 记忆](https://github.com/shareAI-lab/learn-claude-code/blob/main/s09_memory/code.py)，判断哪些证据需要保留、哪些可以重新检索。s01 会执行 Shell 命令，这里只需阅读源码。
+
 ## Infra 桥
 
 - **前置**：DL-03/07、EA-1…3。
