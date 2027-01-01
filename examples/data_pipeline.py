@@ -123,7 +123,8 @@ def main():
     # This tiny single file needs no background dataset scan at process shutdown.
     with pq.ParquetFile(parquet_path) as parquet:
         restored = parquet.read(use_threads=False).to_pylist()
-    assert restored == serializable, "Parquet round trip changed records"
+    if restored != serializable:
+        raise ValueError("Parquet round trip changed records")
     stats.update({"kept": len(kept), "splits": {k: len(v) for k, v in split_rows.items()}, "near_pairs": near_pairs, "version_sha256": version, "parquet_roundtrip_verified": True})
     (args.output / "stats.json").write_text(json.dumps(stats, indent=2, ensure_ascii=False), encoding="utf-8")
     (args.output / "dataset_card.md").write_text(f"# Synthetic learning dataset\n\n- Source: original synthetic snippets bundled with this repository; no crawl or personal data.\n- License: CC-BY-4.0 for the snippets; linked tools retain their licenses.\n- Intended use: teach cleaning, deduplication, splitting and versioning only; not an evaluation benchmark.\n- Processing: schema validation, NFKC/whitespace/HTML cleanup, exact hash, MinHash candidates + Jaccard, group/time split.\n- Version: `{version}`; seed {SEED}.\n- Limitations: tiny English sample; MinHash implementation is pedagogical, not production-scale; token Jaccard misses paraphrase semantics.\n- Audit: see `stats.json` for removals and split sizes.\n", encoding="utf-8")
