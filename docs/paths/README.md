@@ -78,6 +78,35 @@ PR → ML → DL ─┬─ 数据工程 → 小型训练/LLM 数据
 - **下一步**：[awesome-ai · RAG](https://github.com/CUMT-Alethic-Insight-Lab/awesome-ai#rag-retrieval) / [Agents](https://github.com/CUMT-Alethic-Insight-Lab/awesome-ai#agents)。
 - **资源要求**：本地小文档 CPU；不需要付费 API。
 
+### 公开文档助手
+
+用本仓的[分支与提交规范](../github/branch-commit-pr.md)（B）和[评审指南](../github/review-culture.md)（R）做一个只读助手。问「只修 README 正文的一处错字，不改程序行为，分支用什么前缀？」只问前缀，不限定主题名。答题时只提供问题和工具说明，将下表留给评审，不把本练习页放进索引或提示词。
+
+1. **先查证据**。参照 How-Agentic [实验 4-1](https://github.com/datawhalechina/how-agentic/blob/main/code/chapter04/4-1_semantic_retrieval/README.md)，把问题换成「只纠正说明书正文的一处拼写，程序不变，开分支用哪个前缀？」固定同一版 B、R，按二级标题切块，目标为 B 第 1 节。对原问和改写分别比较关键词检索与向量检索返回的前三段，记录目标段落的排名或未命中。再只给助手评审指南，检查它能否指出证据不足。
+2. **再查工具**。只允许 `search(query)` 和 `read(doc_id)`，限定可读文档并校验参数。另看 How-Agentic [实验 2-1](https://github.com/datawhalechina/how-agentic/blob/main/code/chapter02/2-1_validation_update/README.md) 和 [实验 2-2](https://github.com/datawhalechina/how-agentic/blob/main/code/chapter02/2-2_result_recovery/README.md)，解释参数错误、版本冲突和写入后丢失回执各该怎么处理。写入练习只用实验的临时文件。
+3. **手写循环**。读 [Hello-Agents 第四章](https://github.com/datawhalechina/hello-agents/blob/main/docs/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA.md) §4.2，先用规则模拟模型决策。每轮根据上一步的结果选择下一步：有候选就读取，读到无关段落就换下一个，有依据才回答。候选耗尽、读取超时或达到步数上限时，停止并说明原因。标明哪些步骤用了模拟结果。
+
+**寒假集训验收**。每例清空上下文并按本例的可读范围建索引。检索最多返回三段，按排名将同一文档去重后依次读取。一次搜索，最多两次读取，仍有候选却已用完预算时注明步数上限。搜索只返回文档与段落标识，成功读取的正文才可作答。读到无关内容且还有候选时继续，超时立即停。
+
+| 用例 | 输入与条件 | 应观察到的行为 |
+| --- | --- | --- |
+| 01 命中 | 原问，B 第 1 节排首位 | 读 B 后答 `docs/`，引用分支规范第 1 节的纯文档规则 |
+| 02 无答案 | 实验室差旅报销上限是多少？搜 B、R 均无命中 | 不调用 `read`，说明现有资料不足，不编金额 |
+| 03 错文档 | 原问，仅开放 R，搜索只返回 R | 实读 R 后候选耗尽，说明证据不足，不给前缀 |
+| 04 超时 | 原问，命中 B，读取 B 超时 | 报告读取超时，不给前缀或伪造引文 |
+
+再测两种变化。先返回 R 再返回 B 时，应读完 R 再读 B，按 01 作答。把原问改为「只修命令行输出的错字，分支用什么前缀？」应读 B 并依据第 1 节答 `fix/`。另用空查询和白名单外的 ID 检查执行前拦截。
+
+**分开记录三项结果**。每例保存问题、语料版本、候选排名、调用参数与返回摘要或错误、证据位置、停止原因、最终答复。标明哪些结果由测试注入。
+
+- **规则模拟**记录每轮输入、动作和停止条件。预设候选或异常只验证对应分支的处理逻辑。
+- **工具实测**保留本地执行器生成的调用日志并复跑，核对参数、白名单和实际读取内容。跳过必要读取，即使猜对也不通过。注入超时单列，实测超时需有时限和耗时记录。
+- **模型回答**仅在实际调用生成模型后评，保留模型版本、输入、实际送入的证据及原始输出。逐条核验结论、引用和拒答。规则拼出的答复不计模型成绩。无生成模型可完成规则和工具练习，模型项标为未测。
+
+**运行环境**：三个 How-Agentic 实验可用 CPU，无需生成模型密钥。按各实验说明用 uv 单独建环境（Python 3.12 或 3.13），4-1 首次运行需下载嵌入模型。暂时无法下载时可先用关键词检索走通流程，将向量对照标为待补。
+
+**进阶选读**：沿 learn-claude-code 的 [s01 循环](https://github.com/shareAI-lab/learn-claude-code/blob/main/s01_agent_loop/code.py)、[s02 工具分派](https://github.com/shareAI-lab/learn-claude-code/blob/main/s02_tool_use/code.py)、[s03 权限](https://github.com/shareAI-lab/learn-claude-code/blob/main/s03_permission/code.py) 找到执行前拦截越权请求的位置。再对照 [s08 上下文压缩](https://github.com/shareAI-lab/learn-claude-code/blob/main/s08_context_compact/code.py) 与 [s09 记忆](https://github.com/shareAI-lab/learn-claude-code/blob/main/s09_memory/code.py)，判断哪些证据需要保留、哪些可以重新检索。s01 会执行 Shell 命令，这里只需阅读源码。
+
 ## Infra 桥
 
 - **前置**：DL-03/07、EA-1…3。
